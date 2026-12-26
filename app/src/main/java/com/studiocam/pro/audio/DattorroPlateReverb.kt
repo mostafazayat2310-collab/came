@@ -6,14 +6,14 @@ import kotlin.math.sin
 /**
  * Jon Dattorro (1997) Figure-8 Modulated Plate Reverb.
  * Tuned specifically for warm, lush, zero-ringing Quran recitation & Nasheed vocals.
- * Fixed studio preset: wetMix = 0.39f, decay = 0.65f, bandwidth = 0.52f, damping = 0.44f
+ * Deeper studio preset: wetMix = 0.46f, decay = 0.72f, bandwidth = 0.52f, damping = 0.38f
  */
 class DattorroPlateReverb(
     sampleRate: Int = 48000,
-    private val wetMix: Float = 0.39f,
-    private val decay: Float = 0.65f,
+    private val wetMix: Float = 0.46f,
+    private val decay: Float = 0.72f,
     private val bandwidth: Float = 0.52f,
-    private val damping: Float = 0.44f,
+    private val damping: Float = 0.38f,
     preDelayMs: Float = 28f
 ) {
     private val scale = sampleRate / 29761.0

@@ -16,7 +16,7 @@ import kotlin.math.sqrt
  * Low-latency 48 kHz mono AudioEngine powering:
  *  - PODCAST_ISOLATION: Hardware NS/AEC + 80Hz HPF + -32dB Adaptive Noise Gate + Clarity EQ + De-Esser + Broadcast Compressor
  *  - AUPHONIC_PRO: 50/60Hz Hum Notch + Adaptive Noise Gate + Auphonic -16 LUFS Leveler + Warmth/Air EQ + Limiter
- *  - QURAN_REVERB: Clean raw MIC + De-Esser BEFORE reverb + Dattorro Figure-8 Plate Reverb + Warm EQ + Compressor (makeup 5.2dB)
+ *  - QURAN_REVERB: Clean raw MIC + De-Esser BEFORE reverb + Dattorro Figure-8 Plate Reverb + Warm EQ + Compressor (makeup 6.8dB)
  */
 class AudioEngine(
     private val sampleRate: Int = 48000,
@@ -49,15 +49,15 @@ class AudioEngine(
     private val deEsser = DeEsserDsp(sampleRate, thresholdDb = -23f, maxCutDb = 9f)
 
     private val podcastComp = VocalCompressor(sampleRate, thresholdDb = -18f, ratio = 3.6f, makeupDb = 4.2f)
-    private val quranComp = VocalCompressor(sampleRate, thresholdDb = -20f, ratio = 2.6f, makeupDb = 5.2f)
+    private val quranComp = VocalCompressor(sampleRate, thresholdDb = -20f, ratio = 2.6f, makeupDb = 6.8f)
     private val auphonicComp = VocalCompressor(sampleRate, thresholdDb = -15f, ratio = 3.0f, makeupDb = 3.0f)
 
     private val quranReverb = DattorroPlateReverb(
         sampleRate = sampleRate,
-        wetMix = 0.39f,
-        decay = 0.65f,
+        wetMix = 0.46f,
+        decay = 0.72f,
         bandwidth = 0.52f,
-        damping = 0.44f,
+        damping = 0.38f,
         preDelayMs = 28f
     )
 
