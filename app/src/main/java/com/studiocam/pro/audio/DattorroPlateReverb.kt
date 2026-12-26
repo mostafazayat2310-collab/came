@@ -35,13 +35,13 @@ class DattorroPlateReverb(
     private val inAp4 = AllPass(scaled(277), 0.625f)
 
     // Figure-8 tank A & B
-    private val tankModApA = ModAllPass(scaled(672), 0.70f, scaled(16), 0.10f / sampleRate)
+    private val tankModApA = ModAllPass(scaled(672), 0.70f, scaled(16), 0.10 / sampleRate)
     private val tankDelayA1 = DelayLine(scaled(4453))
     private var tankLpA = 0f
     private val tankApA2 = AllPass(scaled(1800), 0.50f)
     private val tankDelayA2 = DelayLine(scaled(3720))
 
-    private val tankModApB = ModAllPass(scaled(908), 0.70f, scaled(16), 0.08f / sampleRate)
+    private val tankModApB = ModAllPass(scaled(908), 0.70f, scaled(16), 0.08 / sampleRate)
     private val tankDelayB1 = DelayLine(scaled(4217))
     private var tankLpB = 0f
     private val tankApB2 = AllPass(scaled(2656), 0.50f)
